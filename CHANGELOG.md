@@ -6,6 +6,10 @@ All notable changes to this website are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.0.3] - Unreleased
+### Changed
+- Bumped the `python-test` dependency group in `requirements/` (`hypothesis` 6.170.15).
+
 ## [0.0.2] - 2026-10-31
 ### Changed
 - Bumped the `python-test` dependency group in `requirements/` (`hypothesis` 6.170.13 and `pytest` 9.2.0).
