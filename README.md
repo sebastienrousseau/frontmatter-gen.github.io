@@ -119,7 +119,7 @@ The `frontmatter-gen` suite provides end-to-end tooling for Markdown frontmatter
 | Area | Capability | Status |
 | :--- | :--- | :--- |
 | Static Generation | Rust SSG v0.0.77 + Tera template compilation | Active |
-| Theme Architecture | Skeletonic CSS v3.0.0 (`kairo` brand-matched terracotta & slate) | Active |
+| Theme Architecture | Metadata theme (`themes/metadata` in ssg-themes), Skeletonic CSS v3.0.0, terracotta & slate | Active |
 | Accessibility | 100% WCAG 2.2 Level AAA compliance (>= 7.51:1 worst text contrast) | Verified |
 | Content Security | Strict Content-Security-Policy (CSP) with zero inline scripts | Enforced |
 | Integrity | SHA-384 Subresource Integrity (SRI) on all scripts and styles | Active |
@@ -154,7 +154,7 @@ Audit and regression suites are executed continuously on every commit:
 ## Features
 
 - **Rust Static Site Generator (SSG)**: Markdown content parsing and Tera template compilation with sub-second page generation.
-- **Brand-Matched Kairo Theme**: Warm terracotta (`#fa6238` / `#8f250c` light, `#ff9e80` dark), parchment cream (`#f8ebce`), and deep slate-navy (`#22242f`) WCAG 2.2 AAA token system with 3-state theme persistence (`Light`, `Dark`, `System`).
+- **Metadata Theme**: anonymous layouts from `themes/metadata` in ssg-themes; the brand lives in front matter. Warm terracotta (`#fa6238` / `#8f250c` light, `#ff9e80` dark), parchment cream (`#f8ebce`), and deep slate-navy (`#22242f`) WCAG 2.2 AAA token system with 3-state theme persistence (`Light`, `Dark`, `System`).
 - **Subresource Integrity (SRI)**: SHA-384 cryptographic digests enforced across all assets.
 - **Zero Third-Party Tracking**: Completely self-hosted static assets on high-assurance edge CDN (`cloudcdn.pro`).
 - **Offline PWA Readiness**: Service worker (`sw.js`), manifest generation, and offline fallback routes.
@@ -174,7 +174,7 @@ Site configuration is governed by `config/ssg.json` and `ssg.toml`:
 }
 ```
 
-Template layouts reside in `_layouts/` with Markdown articles under `_posts/`. `make build` writes the site to `public/` (not committed), which CI deploys to Cloudflare Workers static assets (`wrangler.jsonc`).
+Template layouts reside in `_layouts/` (synced from `themes/metadata` with `make theme-sync`; brand strings are page front matter) with Markdown articles under `_posts/`. `make build` writes the site to `public/` (not committed), which CI deploys to Cloudflare Workers static assets (`wrangler.jsonc`).
 
 ---
 

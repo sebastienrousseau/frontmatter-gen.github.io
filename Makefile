@@ -14,7 +14,7 @@ help:
 	@echo "  make test       - Run automated regression tests"
 	@echo "  make verify     - Run full gate: lint, test, audit"
 	@echo "  make serve      - Serve compiled site locally from public/"
-	@echo "  make theme-sync THEME_DIR=<ssg-themes>/themes/frontmatter-gen - copy _layouts/ from the theme"
+	@echo "  make theme-sync THEME_DIR=<ssg-themes>/themes/metadata - copy _layouts/ from the theme"
 	@echo "  make clean      - Remove build artifacts and temporary files"
 
 # ssg comes from mise.toml; CI installs the same release from its
@@ -53,7 +53,7 @@ verify: lint audit test
 serve: build
 	@cd public && python3 -m http.server 8000 --bind 127.0.0.1
 
-# The layouts come from the frontmatter-gen theme in ssg-themes.github.io;
+# The layouts come from the Metadata theme (themes/metadata) in ssg-themes.github.io;
 # CI fails when _layouts/ differs from the theme at its pinned commit.
 theme-sync:
 	@test -d "$(THEME_DIR)/_layouts" || { echo "theme not found at $(THEME_DIR) (set THEME_DIR)"; exit 1; }
