@@ -94,7 +94,9 @@ def main() -> int:
             ratio = contrast_ratio(fg, bg)
             passed = ratio >= threshold
             status = "PASS (AAA)" if passed else "FAIL"
-            print(f"  {status:10s} {ratio:6.2f}:1 (>= {threshold:.1f}:1) | {fg} on {bg} — {label}")
+            print(
+                f"  {status:10s} {ratio:6.2f}:1 (>= {threshold:.1f}:1) | {fg} on {bg} — {label}"
+            )
             if not passed:
                 failures += 1
 
@@ -102,7 +104,9 @@ def main() -> int:
     if failures:
         print(f"FAILED: {failures} color pair(s) did not meet WCAG 2.2 AAA thresholds.")
         return 1
-    print(f"PASSED: All {len(LIGHT_PAIRS) + len(DARK_PAIRS)} color pairs meet WCAG 2.2 Level AAA.")
+    print(
+        f"PASSED: All {len(LIGHT_PAIRS) + len(DARK_PAIRS)} color pairs meet WCAG 2.2 Level AAA."
+    )
     return 0
 
 

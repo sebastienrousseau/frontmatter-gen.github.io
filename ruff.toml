@@ -1,0 +1,12 @@
+# SPDX-FileCopyrightText: 2024-2026 Sebastien Rousseau
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+# Lint and format rules for scripts/, tests/ and audit/ (CI: ci.yml).
+# C901 holds every function to cyclomatic complexity 10 (AGENTS.md §0).
+target-version = "py312"
+line-length = 88
+
+[lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "C901", "EXE"]
+
+[lint.mccabe]
+max-complexity = 10

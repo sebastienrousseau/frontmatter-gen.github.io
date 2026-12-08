@@ -1,0 +1,29 @@
+// SPDX-FileCopyrightText: 2024-2026 Sebastien Rousseau
+// SPDX-License-Identifier: Apache-2.0 OR MIT
+// Serves the site built into public/ from Cloudflare (Workers static
+// assets). The top level deploys a preview to workers.dev only; the
+// production environment also takes over frontmatter-gen.com.
+{
+  "name": "frontmatter-gen-preview",
+  "compatibility_date": "2026-11-30",
+  "main": "worker/notFound.js",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/404", "/404/"],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "send_metrics": false,
+  "workers_dev": true,
+  "preview_urls": false,
+  "env": {
+    "production": {
+      "name": "frontmatter-gen",
+      "workers_dev": false,
+      "routes": [
+        { "pattern": "frontmatter-gen.com/*", "zone_name": "frontmatter-gen.com" }
+      ]
+    }
+  }
+}

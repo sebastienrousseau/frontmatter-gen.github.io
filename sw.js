@@ -1,14 +1,13 @@
 // SPDX-FileCopyrightText: 2024-2026 Sebastien Rousseau
 // SPDX-License-Identifier: Apache-2.0 OR MIT
 // Service Worker for Frontmatter Gen (https://frontmatter-gen.com)
-const CACHE_NAME = 'fmg-docs-v0.0.1';
-const OFFLINE_URL = '/offline/index.html';
+const CACHE_NAME = 'fmg-docs-v0.0.3';
+const OFFLINE_URL = '/offline/';
 
 const PRECACHE_ASSETS = [
   '/',
-  '/index.html',
-  '/offline/index.html',
-  '/404/index.html',
+  '/offline/',
+  '/404.html',
   '/manifest.json'
 ];
 

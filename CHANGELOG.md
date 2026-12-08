@@ -8,7 +8,19 @@ All notable changes to this website are documented here. The format follows
 
 ## [0.0.3] - Unreleased
 ### Changed
-- Bumped the `python-test` dependency group in `requirements/` (`hypothesis` 6.170.15).
+- Bumped the `python-test` dependency group in `requirements/` (`hypothesis` 6.170.15, then 6.170.28).
+- Bumped the `github-actions` group: `actions/setup-node` 7.2.0, `github/codeql-action` 915412f, `ossf/scorecard-action` 2.6.0.
+- Moved hosting from GitHub Pages to Cloudflare Workers static assets (`wrangler.jsonc`): preview Worker `frontmatter-gen-preview` on workers.dev, production Worker `frontmatter-gen` on `frontmatter-gen.com/*`, deployed by `deploy-cloudflare.yml`; `/404` and missing pages return status 404.
+- Built with `ssg` 0.0.77, pinned in `mise.toml` and installed in CI from its checksummed release archive.
+- `make build` writes `public/` only (no longer committed, no longer mirrored to `docs/`), prunes what the host must not serve and fails on `ssg audit` or `scripts/check-seo.py` findings.
+- `_layouts/` now come from the `frontmatter-gen` theme in ssg-themes.github.io (`make theme-sync`, CI "Layouts match the theme").
+- Icons come from cloudcdn.pro; the CSP no longer allows `cdn.jsdelivr.net` or any `https:` image host other than cloudcdn.pro.
+- Python scripts pass `ruff` (lint, format, cyclomatic complexity 10), enforced in CI.
+### Fixed
+- Internal links use the directory form `/x/` instead of `/x/index.html`.
+- `llms.txt` and `llms-full.txt` printed `Ellipsis` for the JSON `{ ... }` example.
+- The thank-you page is `noindex` and left out of the sitemap; `robots.txt` no longer blocks the `noindex` pages.
+- `security.txt` expires within a year and names `/contact/` as its contact page.
 
 ## [0.0.2] - 2026-10-31
 ### Changed

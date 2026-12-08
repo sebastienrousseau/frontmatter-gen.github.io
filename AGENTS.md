@@ -1,8 +1,11 @@
 # Agent instructions
 
-- Read `README.md`, `DEVELOPMENT.md`, and `/Users/seb/Code/REPO-STANDARD.md`
+- Read `README.md`, `DEVELOPMENT.md`, and `~/Code/AGENTS.md`
   before modifying this repository.
-- Use locally installed `ssg` 0.0.69 for every build.
+- Build with `ssg` 0.0.77 from `mise.toml` (`make build`); the site is
+  served by Cloudflare Workers static assets (`wrangler.jsonc`).
+- `_layouts/` comes from `themes/frontmatter-gen` in ssg-themes.github.io:
+  change the theme there, then `make theme-sync` and bump `THEME_SHA`.
 - Never edit generated output in `public/` directly. Source of truth is
   `_posts/` for content and `_layouts/` for Tera templates.
 - Preserve WCAG 2.2 AAA accessibility, zero findings, and 100 Lighthouse

@@ -16,7 +16,7 @@ git -c gpg.ssh.allowedSignersFile=KEYS.asc tag -v v0.0.1
 
 ## 2. Verify Subresource Integrity (SRI) & Asset Checksums
 
-Every compiled HTML page in `docs/` pins its stylesheet and script dependencies using `sha384-` Subresource Integrity hashes. To verify build artifacts manually:
+Every compiled HTML page in `public/` (built by `make build`) pins its stylesheet and script dependencies using `sha384-` Subresource Integrity hashes. To verify build artifacts manually:
 
 ```sh
 shasum -a 256 docs/index.html docs/styles.*.css docs/main.*.js docs/sbom.cdx.json
