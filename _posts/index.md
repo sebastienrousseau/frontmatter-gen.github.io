@@ -33,8 +33,8 @@ theme_color: "#22242f"
 <h1 id="hero-heading">Front matter in, <em>typed values out.</em><br>Zero-copy slicing. Zero unsafe code.</h1>
 <p>A pure-Rust library and CLI for extracting and parsing YAML 1.2, TOML 1.1, and JSON frontmatter from Markdown and text documents. Built for static site generators, documentation engines, and content pipelines with configurable DoS budgets, HTML meta tag synthesis, Miri Tree Borrows verification, and 100% unit test coverage.</p>
 <div class="actions">
-<a class="primary" href="/getting-started/index.html">Install Crate &amp; CLI</a>
-<a href="/formats/index.html">Explore Supported Formats</a>
+<a class="primary" href="/getting-started/">Install Crate &amp; CLI</a>
+<a href="/formats/">Explore Supported Formats</a>
 </div>
 <ul class="hero-assurances">
 <li>YAML 1.2, TOML 1.1 &amp; JSON</li>
@@ -77,7 +77,7 @@ theme_color: "#22242f"
 <p class="lilac-label">Content Pipeline Automation</p>
 <h2 id="workflows-heading">Unified Metadata for Static Sites &amp; Content Engines</h2>
 <p>Replace brittle regular expressions and archived YAML 1.1 parsers with a single deterministic crate. Ingest Markdown with YAML, TOML, or JSON headers and emit typed Rust structures or escaped HTML5 meta tags in microseconds.</p>
-<a class="primary" href="/use-cases/index.html">View Production Blueprints <span aria-hidden="true">↗</span></a>
+<a class="primary" href="/use-cases/">View Production Blueprints <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </section>
@@ -152,7 +152,7 @@ theme_color: "#22242f"
 <p class="lilac-label">High-Assurance Pipeline</p>
 <h2 id="arch-heading">Deterministic Execution at Scale</h2>
 <p>Designed for static site compilers, documentation servers, and CI linters requiring sub-microsecond slice extraction, bounded recursion depth, and strict YAML 1.2 fidelity.</p>
-<a class="primary" href="/architecture/index.html">View Architecture Blueprint <span aria-hidden="true">↗</span></a>
+<a class="primary" href="/architecture/">View Architecture Blueprint <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </section>
@@ -164,8 +164,8 @@ theme_color: "#22242f"
 <h2 id="quickstart-heading">Add the Rust Crate or Install the CLI in Seconds</h2>
 <p>Embed <code>frontmatter_gen::extract</code> directly in your Rust library, or install the standalone <code>fmg</code> binary to extract frontmatter and build static sites from your terminal.</p>
 <div class="actions">
-<a class="primary" href="/getting-started/index.html">Full Documentation →</a>
-<a href="/api/index.html">API &amp; CLI Reference</a>
+<a class="primary" href="/getting-started/">Full Documentation →</a>
+<a href="/api/">API &amp; CLI Reference</a>
 </div>
 </div>
 <div class="terminal-box">
@@ -198,7 +198,7 @@ theme_color: "#22242f"
 <h2 id="security-heading">Zero unsafe code. Proven under Miri Tree Borrows.</h2>
 <p>Every crate boundary enforces <code>#![forbid(unsafe_code)]</code>. Continuous verification runs Miri with <code>-Zmiri-strict-provenance -Zmiri-tree-borrows</code> across both default and minimal feature sets, backed by 4 structure-aware <code>cargo-fuzz</code> harnesses and <code>cargo-vet</code> supply-chain audits.</p>
 </div>
-<a href="/security/index.html">Read Security &amp; Verification Architecture <span aria-hidden="true">↓</span></a>
+<a href="/security/">Read Security &amp; Verification Architecture <span aria-hidden="true">↓</span></a>
 </div>
 </section>
 
@@ -237,7 +237,7 @@ theme_color: "#22242f"
 </div>
 <div>
 <p>Get started in seconds with the Rust library crate or the standalone <code>fmg</code> CLI across Linux, macOS, and Windows.</p>
-<a class="primary" href="/getting-started/index.html">Install Frontmatter Gen</a>
+<a class="primary" href="/getting-started/">Install Frontmatter Gen</a>
 </div>
 </div>
 </section>

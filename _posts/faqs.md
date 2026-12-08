@@ -257,7 +257,7 @@ theme_color: "#22242f"
 <span class="faq-icon" aria-hidden="true"></span>
 </summary>
 <div class="faq-answer">
-<p>Open an issue or discussion on <a href="https://github.com/sebastienrousseau/frontmatter-gen">GitHub</a>, or reach out via our <a href="/contact/index.html">Contact Page</a>. For security vulnerabilities, follow our <a href="/security/index.html">Security Policy</a>.</p>
+<p>Open an issue or discussion on <a href="https://github.com/sebastienrousseau/frontmatter-gen">GitHub</a>, or reach out via our <a href="/contact/">Contact Page</a>. For security vulnerabilities, follow our <a href="/security/">Security Policy</a>.</p>
 </div>
 </details>
 </div>
@@ -275,9 +275,9 @@ theme_color: "#22242f"
 <h2>Have a question not listed here?</h2>
 <p>Explore the getting started guide and API reference, open an issue on GitHub, or contact us directly for architecture and integration support.</p>
 <div class="faq-help-actions">
-<a href="/getting-started/index.html" class="primary">Getting Started Guide</a>
+<a href="/getting-started/" class="primary">Getting Started Guide</a>
 <a href="https://github.com/sebastienrousseau/frontmatter-gen/issues" class="secondary" target="_blank" rel="noopener">GitHub Issues</a>
-<a href="/contact/index.html" class="secondary">Contact Support</a>
+<a href="/contact/" class="secondary">Contact Support</a>
 </div>
 </div>
 </div>

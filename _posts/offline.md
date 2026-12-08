@@ -27,4 +27,4 @@ schema_type: "WebPage"
 theme_color: "#22242f"
 ---
 
-Frontmatter Gen documentation has been cached for offline availability. Check your internet connection or return to the cached [Homepage](/) or [Getting Started Guide](/getting-started/index.html).
+Frontmatter Gen documentation has been cached for offline availability. Check your internet connection or return to the cached [Homepage](/) or [Getting Started Guide](/getting-started/).
