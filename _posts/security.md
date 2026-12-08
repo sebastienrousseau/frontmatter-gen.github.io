@@ -180,7 +180,7 @@ Frontmatter parsers frequently sit at the trust boundary of content management s
 <span class="step-badge">03</span>
 <h2 class="step-title">Vulnerability Disclosure Policy (RFC 9116)</h2>
 </div>
-<p>If you discover a security vulnerability in <code>frontmatter-gen</code>, please report it privately via <a href="https://github.com/sebastienrousseau/frontmatter-gen/security/advisories/new">GitHub Security Advisories</a> or email <a href="mailto:sebastien.rousseau@gmail.com">sebastien.rousseau@gmail.com</a>. See our machine-readable <a href="/.well-known/security.txt">/.well-known/security.txt</a> for RFC 9116 disclosure metadata.</p>
+<p>If you discover a security vulnerability in <code>frontmatter-gen</code>, please report it privately via <a href="https://github.com/sebastienrousseau/frontmatter-gen/security/advisories/new">GitHub Security Advisories</a> or email <a href="mailto:sebastienrousseau@users.noreply.github.com">sebastienrousseau@users.noreply.github.com</a>. See our machine-readable <a href="/.well-known/security.txt">/.well-known/security.txt</a> for RFC 9116 disclosure metadata.</p>
 
 <div class="doc-visual-card">
 <picture>
