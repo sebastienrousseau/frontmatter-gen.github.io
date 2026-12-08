@@ -2,7 +2,7 @@
 name: "Frontmatter Gen"
 short_name: "frontmatter-gen"
 title: "Frontmatter Gen: Zero-Copy YAML 1.2, TOML & JSON in Rust"
-description: "Zero-copy frontmatter extraction and multi-format parsing library and CLI for YAML 1.2, TOML 1.1, and JSON in Rust with HTML meta tag synthesis and zero unsafe code."
+description: "Zero-copy frontmatter extraction and parsing library and CLI for YAML 1.2, TOML 1.1 and JSON in Rust, with HTML meta tag synthesis and zero unsafe code."
 keywords: "rust frontmatter parser, yaml 1.2 frontmatter, toml frontmatter, json frontmatter, static site generator rust, meta tag generator, noyalib, zero copy rust"
 author: "Sebastien Rousseau"
 date: "2026-10-31"
@@ -25,6 +25,68 @@ url: "/"
 apple_touch_icon_sizes: "192x192"
 schema_type: "SoftwareSourceCode"
 theme_color: "#22242f"
+locale: "en_GB"
+icon_png: "https://cloudcdn.pro/clients/frontmatter-gen/v1/icons/192x192.png"
+icon_apple: "https://cloudcdn.pro/clients/frontmatter-gen/v1/icons/180x180.png"
+img_origin: "https://cloudcdn.pro"
+form_origin: "https://formspree.io"
+org_type: "Person"
+org_name: "Sebastien Rousseau"
+org_url: "https://sebastienrousseau.com/"
+copyright_year: "2026"
+licence_note: "Frontmatter Gen. Dual-licensed under Apache-2.0 OR MIT."
+tagline: "Zero-copy frontmatter extraction and multi-format parsing library and CLI for YAML 1.2, TOML, and JSON in Rust with HTML meta tag synthesis and zero unsafe code."
+software_name: "frontmatter-gen"
+software_language: "Rust"
+software_runtime: "Rust 1.85.0+ (Edition 2024)"
+software_repo: "https://github.com/sebastienrousseau/frontmatter-gen"
+software_version: "0.0.15"
+software_licence: "https://opensource.org/licenses/Apache-2.0"
+nav_1_label: "Formats"
+nav_1_url: "/formats/"
+nav_2_label: "Architecture"
+nav_2_url: "/architecture/"
+nav_3_label: "API & CLI"
+nav_3_url: "/api/"
+nav_4_label: "Benchmarks"
+nav_4_url: "/benchmarks/"
+nav_5_label: "FAQ"
+nav_5_url: "/faqs/"
+nav_cta_label: "Get Started"
+nav_cta_url: "/getting-started/"
+foot_a_title: "Documentation & API"
+foot_a_1_label: "Getting Started"
+foot_a_1_url: "/getting-started/"
+foot_a_2_label: "Supported Formats"
+foot_a_2_url: "/formats/"
+foot_a_3_label: "Pipeline Architecture"
+foot_a_3_url: "/architecture/"
+foot_a_4_label: "Rust API & CLI Reference"
+foot_a_4_url: "/api/"
+foot_a_5_label: "Performance Benchmarks"
+foot_a_5_url: "/benchmarks/"
+foot_b_title: "Ecosystem & Workflows"
+foot_b_1_label: "Static Site Generators"
+foot_b_1_url: "/use-cases/"
+foot_b_2_label: "Markdown CMS Pipelines"
+foot_b_2_url: "/use-cases/"
+foot_b_3_label: "SEO Meta Tag Synthesis"
+foot_b_3_url: "/use-cases/"
+foot_b_4_label: "Miri & Fuzzing Assurance"
+foot_b_4_url: "/security/"
+foot_b_5_label: "Enterprise & Support"
+foot_b_5_url: "/contact/"
+foot_c_title: "Trust & Legal"
+foot_c_1_label: "About & Governance"
+foot_c_1_url: "/about/"
+foot_c_2_label: "Release Changelog"
+foot_c_2_url: "/changelog/"
+foot_c_3_label: "Accessibility (WCAG AAA)"
+foot_c_3_url: "/accessibility/"
+foot_c_4_label: "Privacy Policy"
+foot_c_4_url: "/privacy/"
+foot_c_5_label: "Terms of Use"
+foot_c_5_url: "/terms/"
 ---
 
 <section class="visage-intro" aria-labelledby="hero-heading">
@@ -33,8 +95,8 @@ theme_color: "#22242f"
 <h1 id="hero-heading">Front matter in, <em>typed values out.</em><br>Zero-copy slicing. Zero unsafe code.</h1>
 <p>A pure-Rust library and CLI for extracting and parsing YAML 1.2, TOML 1.1, and JSON frontmatter from Markdown and text documents. Built for static site generators, documentation engines, and content pipelines with configurable DoS budgets, HTML meta tag synthesis, Miri Tree Borrows verification, and 100% unit test coverage.</p>
 <div class="actions">
-<a class="primary" href="/getting-started/index.html">Install Crate &amp; CLI</a>
-<a href="/formats/index.html">Explore Supported Formats</a>
+<a class="primary" href="/getting-started/">Install Crate &amp; CLI</a>
+<a href="/formats/">Explore Supported Formats</a>
 </div>
 <ul class="hero-assurances">
 <li>YAML 1.2, TOML 1.1 &amp; JSON</li>
@@ -77,7 +139,7 @@ theme_color: "#22242f"
 <p class="lilac-label">Content Pipeline Automation</p>
 <h2 id="workflows-heading">Unified Metadata for Static Sites &amp; Content Engines</h2>
 <p>Replace brittle regular expressions and archived YAML 1.1 parsers with a single deterministic crate. Ingest Markdown with YAML, TOML, or JSON headers and emit typed Rust structures or escaped HTML5 meta tags in microseconds.</p>
-<a class="primary" href="/use-cases/index.html">View Production Blueprints <span aria-hidden="true">↗</span></a>
+<a class="primary" href="/use-cases/">View Production Blueprints <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </section>
@@ -152,7 +214,7 @@ theme_color: "#22242f"
 <p class="lilac-label">High-Assurance Pipeline</p>
 <h2 id="arch-heading">Deterministic Execution at Scale</h2>
 <p>Designed for static site compilers, documentation servers, and CI linters requiring sub-microsecond slice extraction, bounded recursion depth, and strict YAML 1.2 fidelity.</p>
-<a class="primary" href="/architecture/index.html">View Architecture Blueprint <span aria-hidden="true">↗</span></a>
+<a class="primary" href="/architecture/">View Architecture Blueprint <span aria-hidden="true">↗</span></a>
 </div>
 </div>
 </section>
@@ -164,8 +226,8 @@ theme_color: "#22242f"
 <h2 id="quickstart-heading">Add the Rust Crate or Install the CLI in Seconds</h2>
 <p>Embed <code>frontmatter_gen::extract</code> directly in your Rust library, or install the standalone <code>fmg</code> binary to extract frontmatter and build static sites from your terminal.</p>
 <div class="actions">
-<a class="primary" href="/getting-started/index.html">Full Documentation →</a>
-<a href="/api/index.html">API &amp; CLI Reference</a>
+<a class="primary" href="/getting-started/">Full Documentation →</a>
+<a href="/api/">API &amp; CLI Reference</a>
 </div>
 </div>
 <div class="terminal-box">
@@ -198,7 +260,7 @@ theme_color: "#22242f"
 <h2 id="security-heading">Zero unsafe code. Proven under Miri Tree Borrows.</h2>
 <p>Every crate boundary enforces <code>#![forbid(unsafe_code)]</code>. Continuous verification runs Miri with <code>-Zmiri-strict-provenance -Zmiri-tree-borrows</code> across both default and minimal feature sets, backed by 4 structure-aware <code>cargo-fuzz</code> harnesses and <code>cargo-vet</code> supply-chain audits.</p>
 </div>
-<a href="/security/index.html">Read Security &amp; Verification Architecture <span aria-hidden="true">↓</span></a>
+<a href="/security/">Read Security &amp; Verification Architecture <span aria-hidden="true">↓</span></a>
 </div>
 </section>
 
@@ -237,7 +299,7 @@ theme_color: "#22242f"
 </div>
 <div>
 <p>Get started in seconds with the Rust library crate or the standalone <code>fmg</code> CLI across Linux, macOS, and Windows.</p>
-<a class="primary" href="/getting-started/index.html">Install Frontmatter Gen</a>
+<a class="primary" href="/getting-started/">Install Frontmatter Gen</a>
 </div>
 </div>
 </section>

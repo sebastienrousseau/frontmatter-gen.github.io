@@ -4,9 +4,9 @@ name: Quality Gate & WCAG AAA Compliance
 
 on:
   push:
-    branches: [main, master, "feat/**"]
+    branches: [main, "feat/**"]
   pull_request:
-    branches: [main, master, "feat/**"]
+    branches: [main]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -15,6 +15,12 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  SSG_VERSION: "0.0.77"
+  # SHA-256 of ssg-v0.0.77-x86_64-unknown-linux-musl.tar.gz, as published
+  # with the release; the job stops if the download differs.
+  SSG_SHA256: "4e2633b0eb55bdfeac9f585e1b1f32a8f5d4b12fcf6eaaa36593982db5a55452"
+
 jobs:
   quality-gate:
     name: WCAG 2.2 AAA & Lighthouse Quality Gate
@@ -22,25 +28,56 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
-          node-version: "24"
-
-      - name: Install Audit Tooling
-        run: |
-          npm install -g pa11y-ci @lhci/cli
+          persist-credentials: false
 
       - name: Verify SSG Manifest Conformance
         run: |
-          if [ -f config/ssg.json ]; then
-            node -e "JSON.parse(require('fs').readFileSync('config/ssg.json', 'utf8')); console.log('config/ssg.json is valid JSON');"
-          fi
+          python3 -c "import json; json.load(open('config/ssg.json', encoding='utf-8')); print('config/ssg.json is valid JSON')"
 
-      - name: Run Deterministic Branch Hygiene Check
+      - name: Install ssg
         run: |
-          if [ -f scripts/prune-branches.sh ]; then
-            chmod +x scripts/prune-branches.sh
-            DRY_RUN=true bash scripts/prune-branches.sh origin
+          archive="ssg-v${SSG_VERSION}-x86_64-unknown-linux-musl.tar.gz"
+          curl -fsSLo "$archive" "https://github.com/sebastienrousseau/static-site-generator/releases/download/v${SSG_VERSION}/${archive}"
+          echo "${SSG_SHA256}  ${archive}" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin" && tar -xzf "$archive" -C "$HOME/.local/bin" ssg
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      # Fails on: ssg's quality gate, any `ssg audit` gate (WCAG,
+      # JSON-LD, CSP/SRI, links, metadata, feeds, images...), or a URL
+      # defect check-seo.py finds (index.html links, sitemap, og:url).
+      - name: Build and audit
+        run: make build
+
+  # The layouts come from the Metadata theme (themes/metadata) in ssg-themes.github.io.
+  # Check the theme out at a pinned commit and fail when the committed
+  # _layouts/ differ from it, so a layout change made here without the
+  # theme change (or the reverse) is caught in review. Bump THEME_SHA in
+  # the same pull request that runs make theme-sync.
+  layouts-theme:
+    name: Layouts match the theme
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      THEME_SHA: "1d1ee165856e380a75e92c03bd0d2a9c06ade868"
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check out the theme at its pinned commit
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: sebastienrousseau/ssg-themes.github.io
+          ref: ${{ env.THEME_SHA }}
+          path: .theme
+          persist-credentials: false
+
+      - name: Diff _layouts/ against the theme
+        run: |
+          make theme-sync THEME_DIR=.theme/themes/metadata
+          if ! git diff --exit-code -- _layouts || [ -n "$(git status --porcelain -- _layouts)" ]; then
+            echo "::error::_layouts/ differs from themes/metadata at ${THEME_SHA}. Change the theme in ssg-themes.github.io, run make theme-sync, and bump THEME_SHA."
+            exit 1
           fi

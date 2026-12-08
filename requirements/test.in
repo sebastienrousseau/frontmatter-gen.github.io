@@ -1,3 +1,5 @@
-# Property-based tests for the build scripts (tests/).
+# Property-based tests for the build scripts (tests/) and the ruff
+# lint and format gate (ruff.toml).
 pytest==9.2.0
-hypothesis==6.170.15
+hypothesis==6.170.28
+ruff==0.17.6

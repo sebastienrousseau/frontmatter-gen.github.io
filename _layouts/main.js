@@ -1,7 +1,7 @@
 /**
- * SPDX-FileCopyrightText: 2024-2026 Sebastien Rousseau
- * SPDX-License-Identifier: Apache-2.0 OR MIT
- * Interactive Client Engine — Frontmatter Gen
+ * SPDX-License-Identifier: MIT
+ * Metadata theme: colour mode, navigation drawer, search slot and the
+ * filterable FAQ. No brand strings; nothing here fetches off-origin.
  */
 
 'use strict';
@@ -21,10 +21,18 @@
       try { localStorage.setItem('theme', mode); } catch (e) {}
     }
 
+    announceMode(mode);
+  }
+
+  /* The control's accessible name is its visible-hidden text, so the
+     state span carries the current mode: "Colour theme: Dark". */
+  function announceMode(mode) {
     var state = document.getElementById('mode-state');
-    if (state) {
-      state.textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
-    }
+    if (!state) return;
+    var label = state.getAttribute('data-label-' + mode);
+    var toggle = document.getElementById('mode-toggle');
+    if (!label && toggle) label = toggle.getAttribute('data-label-' + mode);
+    state.textContent = label || mode.charAt(0).toUpperCase() + mode.slice(1);
   }
 
   function initThemeToggle() {
@@ -35,6 +43,8 @@
       var val = root.getAttribute('data-theme');
       return val === 'light' || val === 'dark' ? val : 'system';
     }
+    root.setAttribute('data-theme-mode', currentMode());
+    announceMode(currentMode());
     modeToggle.addEventListener('click', function () {
       var next = order[(order.indexOf(currentMode()) + 1) % order.length];
       applyTheme(next);
@@ -87,7 +97,9 @@
 
   function loadSearchIndex() {
     if (searchIndex || typeof fetch !== 'function') return;
-    fetch('/search-index.json')
+    var manifest = document.querySelector('link[rel="manifest"]');
+    var base = manifest ? manifest.getAttribute('href').replace(/manifest\.json$/, '') : '/';
+    fetch(base + 'search-index.json')
       .then(function (res) { return res.ok ? res.json() : []; })
       .then(function (data) { searchIndex = data; })
       .catch(function () { searchIndex = []; });
@@ -180,8 +192,12 @@
 
     filterPills.forEach(function (pill) {
       pill.addEventListener('click', function () {
-        filterPills.forEach(function (p) { p.classList.remove('active'); });
+        filterPills.forEach(function (p) {
+          p.classList.remove('active');
+          p.setAttribute('aria-pressed', 'false');
+        });
         pill.classList.add('active');
+        pill.setAttribute('aria-pressed', 'true');
         state.category = pill.getAttribute('data-filter') || 'all';
         applyFilters();
       });
@@ -195,15 +211,31 @@
         state.query = '';
         state.category = 'all';
         filterPills.forEach(function (p) {
-          p.classList.toggle('active', p.getAttribute('data-filter') === 'all');
+          var all = p.getAttribute('data-filter') === 'all';
+          p.classList.toggle('active', all);
+          p.setAttribute('aria-pressed', String(all));
         });
         applyFilters();
       });
     }
   }
 
+  /* 5. Wide tables scroll inside their own region; make that region
+     reachable and named for keyboard and screen-reader users. */
+  function initScrollRegions() {
+    document.querySelectorAll('.table-responsive').forEach(function (el) {
+      if (!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '0');
+      if (!el.hasAttribute('role')) el.setAttribute('role', 'region');
+      if (!el.hasAttribute('aria-label')) {
+        var caption = el.querySelector('caption');
+        el.setAttribute('aria-label', caption ? caption.textContent.trim() : 'Table');
+      }
+    });
+  }
+
   function init() {
     placeSearch();
+    initScrollRegions();
     initThemeToggle();
     initNavigationDrawer();
     initFaqController();

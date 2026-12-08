@@ -1,6 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /404/
-Disallow: /offline/
-
-Sitemap: https://frontmatter-gen.com/sitemap.xml

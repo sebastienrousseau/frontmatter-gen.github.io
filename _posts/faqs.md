@@ -25,6 +25,68 @@ url: "/faqs/"
 apple_touch_icon_sizes: "192x192"
 schema_type: "FAQPage"
 theme_color: "#22242f"
+locale: "en_GB"
+icon_png: "https://cloudcdn.pro/clients/frontmatter-gen/v1/icons/192x192.png"
+icon_apple: "https://cloudcdn.pro/clients/frontmatter-gen/v1/icons/180x180.png"
+img_origin: "https://cloudcdn.pro"
+form_origin: "https://formspree.io"
+org_type: "Person"
+org_name: "Sebastien Rousseau"
+org_url: "https://sebastienrousseau.com/"
+copyright_year: "2026"
+licence_note: "Frontmatter Gen. Dual-licensed under Apache-2.0 OR MIT."
+tagline: "Zero-copy frontmatter extraction and multi-format parsing library and CLI for YAML 1.2, TOML, and JSON in Rust with HTML meta tag synthesis and zero unsafe code."
+software_name: "frontmatter-gen"
+software_language: "Rust"
+software_runtime: "Rust 1.85.0+ (Edition 2024)"
+software_repo: "https://github.com/sebastienrousseau/frontmatter-gen"
+software_version: "0.0.15"
+software_licence: "https://opensource.org/licenses/Apache-2.0"
+nav_1_label: "Formats"
+nav_1_url: "/formats/"
+nav_2_label: "Architecture"
+nav_2_url: "/architecture/"
+nav_3_label: "API & CLI"
+nav_3_url: "/api/"
+nav_4_label: "Benchmarks"
+nav_4_url: "/benchmarks/"
+nav_5_label: "FAQ"
+nav_5_url: "/faqs/"
+nav_cta_label: "Get Started"
+nav_cta_url: "/getting-started/"
+foot_a_title: "Documentation & API"
+foot_a_1_label: "Getting Started"
+foot_a_1_url: "/getting-started/"
+foot_a_2_label: "Supported Formats"
+foot_a_2_url: "/formats/"
+foot_a_3_label: "Pipeline Architecture"
+foot_a_3_url: "/architecture/"
+foot_a_4_label: "Rust API & CLI Reference"
+foot_a_4_url: "/api/"
+foot_a_5_label: "Performance Benchmarks"
+foot_a_5_url: "/benchmarks/"
+foot_b_title: "Ecosystem & Workflows"
+foot_b_1_label: "Static Site Generators"
+foot_b_1_url: "/use-cases/"
+foot_b_2_label: "Markdown CMS Pipelines"
+foot_b_2_url: "/use-cases/"
+foot_b_3_label: "SEO Meta Tag Synthesis"
+foot_b_3_url: "/use-cases/"
+foot_b_4_label: "Miri & Fuzzing Assurance"
+foot_b_4_url: "/security/"
+foot_b_5_label: "Enterprise & Support"
+foot_b_5_url: "/contact/"
+foot_c_title: "Trust & Legal"
+foot_c_1_label: "About & Governance"
+foot_c_1_url: "/about/"
+foot_c_2_label: "Release Changelog"
+foot_c_2_url: "/changelog/"
+foot_c_3_label: "Accessibility (WCAG AAA)"
+foot_c_3_url: "/accessibility/"
+foot_c_4_label: "Privacy Policy"
+foot_c_4_url: "/privacy/"
+foot_c_5_label: "Terms of Use"
+foot_c_5_url: "/terms/"
 ---
 
 <div class="faq-container">
@@ -33,12 +95,12 @@ theme_color: "#22242f"
 <input type="search" class="faq-search-input" id="faqSearchInput" placeholder="Filter questions by keyword (e.g. YAML 1.2, zero-copy, ParseOptions, Miri, CLI)..." aria-label="Search frequently asked questions" />
 </div>
 
-<div class="faq-filter-pills" role="tablist" aria-label="FAQ Categories">
-<button class="faq-pill active" data-filter="all" type="button">All Questions <span class="pill-count">16</span></button>
-<button class="faq-pill" data-filter="architecture" type="button">Architecture &amp; Formats <span class="pill-count">4</span></button>
-<button class="faq-pill" data-filter="security" type="button">Security &amp; Verification <span class="pill-count">4</span></button>
-<button class="faq-pill" data-filter="integration" type="button">API &amp; CLI Integration <span class="pill-count">4</span></button>
-<button class="faq-pill" data-filter="compliance" type="button">Toolchain &amp; Licensing <span class="pill-count">4</span></button>
+<div class="faq-filter-pills" role="group" aria-label="FAQ categories">
+<button class="faq-pill active" data-filter="all" type="button" aria-pressed="true">All Questions <span class="pill-count">16</span></button>
+<button class="faq-pill" data-filter="architecture" type="button" aria-pressed="false">Architecture &amp; Formats <span class="pill-count">4</span></button>
+<button class="faq-pill" data-filter="security" type="button" aria-pressed="false">Security &amp; Verification <span class="pill-count">4</span></button>
+<button class="faq-pill" data-filter="integration" type="button" aria-pressed="false">API &amp; CLI Integration <span class="pill-count">4</span></button>
+<button class="faq-pill" data-filter="compliance" type="button" aria-pressed="false">Toolchain &amp; Licensing <span class="pill-count">4</span></button>
 </div>
 
 <div class="faq-action-bar">
@@ -257,7 +319,7 @@ theme_color: "#22242f"
 <span class="faq-icon" aria-hidden="true"></span>
 </summary>
 <div class="faq-answer">
-<p>Open an issue or discussion on <a href="https://github.com/sebastienrousseau/frontmatter-gen">GitHub</a>, or reach out via our <a href="/contact/index.html">Contact Page</a>. For security vulnerabilities, follow our <a href="/security/index.html">Security Policy</a>.</p>
+<p>Open an issue or discussion on <a href="https://github.com/sebastienrousseau/frontmatter-gen">GitHub</a>, or reach out via our <a href="/contact/">Contact Page</a>. For security vulnerabilities, follow our <a href="/security/">Security Policy</a>.</p>
 </div>
 </details>
 </div>
@@ -275,9 +337,9 @@ theme_color: "#22242f"
 <h2>Have a question not listed here?</h2>
 <p>Explore the getting started guide and API reference, open an issue on GitHub, or contact us directly for architecture and integration support.</p>
 <div class="faq-help-actions">
-<a href="/getting-started/index.html" class="primary">Getting Started Guide</a>
+<a href="/getting-started/" class="primary">Getting Started Guide</a>
 <a href="https://github.com/sebastienrousseau/frontmatter-gen/issues" class="secondary" target="_blank" rel="noopener">GitHub Issues</a>
-<a href="/contact/index.html" class="secondary">Contact Support</a>
+<a href="/contact/" class="secondary">Contact Support</a>
 </div>
 </div>
 </div>

@@ -16,7 +16,7 @@
   <a href="https://frontmatter-gen.com"><img src="https://img.shields.io/badge/docs-frontmatter--gen.com-fa6238?style=for-the-badge&labelColor=22242f&logo=googlechrome" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/frontmatter-gen.github.io"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/frontmatter-gen.github.io?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
-  <a href="https://static-site-generator.com/"><img src="https://img.shields.io/badge/SSG-0.0.69-93450a.svg?style=for-the-badge&logo=rust" alt="Built with Rust SSG" height="28" /></a>
+  <a href="https://static-site-generator.com/"><img src="https://img.shields.io/badge/SSG-0.0.77-93450a.svg?style=for-the-badge&logo=rust" alt="Built with Rust SSG" height="28" /></a>
 </p>
 
 ---
@@ -61,7 +61,7 @@ Ensure `ssg` (Static Site Generator) and Python are installed:
 
 ```bash
 # Install the Rust static site generator
-cargo install ssg --locked --version 0.0.69
+mise install   # installs ssg 0.0.77 from mise.toml
 
 # Clone the documentation repository
 git clone https://github.com/sebastienrousseau/frontmatter-gen.github.io.git
@@ -118,8 +118,8 @@ The `frontmatter-gen` suite provides end-to-end tooling for Markdown frontmatter
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| Static Generation | Rust SSG v0.0.69 + Tera template compilation | Active |
-| Theme Architecture | Skeletonic CSS v3.0.0 (`kairo` brand-matched terracotta & slate) | Active |
+| Static Generation | Rust SSG v0.0.77 + Tera template compilation | Active |
+| Theme Architecture | Metadata theme (`themes/metadata` in ssg-themes), Skeletonic CSS v3.0.0, terracotta & slate | Active |
 | Accessibility | 100% WCAG 2.2 Level AAA compliance (>= 7.51:1 worst text contrast) | Verified |
 | Content Security | Strict Content-Security-Policy (CSP) with zero inline scripts | Enforced |
 | Integrity | SHA-384 Subresource Integrity (SRI) on all scripts and styles | Active |
@@ -144,7 +144,7 @@ Audit and regression suites are executed continuously on every commit:
 
 | Scenario | Result | Environment |
 | :--- | ---: | :--- |
-| Full Site Compilation (20 Pages) | < 2.0s | Rust `ssg` 0.0.69, 32 plugins |
+| Full Site Compilation (20 Pages) | < 2.0s | Rust `ssg` 0.0.77, 32 plugins |
 | Worst Light Mode Text Contrast Ratio | 7.51:1 | WCAG 2.2 AAA (Threshold >= 7.0:1) |
 | Worst Dark Mode Text Contrast Ratio | 7.53:1 | WCAG 2.2 AAA (Threshold >= 7.0:1) |
 | Lighthouse Performance / A11y | 100 / 100 | Clean ECMAScript, zero heavy runtimes |
@@ -154,7 +154,7 @@ Audit and regression suites are executed continuously on every commit:
 ## Features
 
 - **Rust Static Site Generator (SSG)**: Markdown content parsing and Tera template compilation with sub-second page generation.
-- **Brand-Matched Kairo Theme**: Warm terracotta (`#fa6238` / `#8f250c` light, `#ff9e80` dark), parchment cream (`#f8ebce`), and deep slate-navy (`#22242f`) WCAG 2.2 AAA token system with 3-state theme persistence (`Light`, `Dark`, `System`).
+- **Metadata Theme**: anonymous layouts from `themes/metadata` in ssg-themes; the brand lives in front matter. Warm terracotta (`#fa6238` / `#8f250c` light, `#ff9e80` dark), parchment cream (`#f8ebce`), and deep slate-navy (`#22242f`) WCAG 2.2 AAA token system with 3-state theme persistence (`Light`, `Dark`, `System`).
 - **Subresource Integrity (SRI)**: SHA-384 cryptographic digests enforced across all assets.
 - **Zero Third-Party Tracking**: Completely self-hosted static assets on high-assurance edge CDN (`cloudcdn.pro`).
 - **Offline PWA Readiness**: Service worker (`sw.js`), manifest generation, and offline fallback routes.
@@ -174,7 +174,7 @@ Site configuration is governed by `config/ssg.json` and `ssg.toml`:
 }
 ```
 
-Template layouts reside in `_layouts/` with Markdown articles under `_posts/`. Compiled web assets are mirrored to `docs/` for GitHub Pages distribution.
+Template layouts reside in `_layouts/` (synced from `themes/metadata` with `make theme-sync`; brand strings are page front matter) with Markdown articles under `_posts/`. `make build` writes the site to `public/` (not committed), which CI deploys to Cloudflare Workers static assets (`wrangler.jsonc`).
 
 ---
 
@@ -209,7 +209,7 @@ make validate
 make verify
 
 # Run HTML5 and WCAG structural validation
-npx --yes html-validate@10 "docs/**/*.html"
+npx --yes html-validate@10 "public/**/*.html"
 
 # Run color contrast compliance check
 python3 audit/contrast.py

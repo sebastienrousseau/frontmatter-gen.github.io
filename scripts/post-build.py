@@ -1,6 +1,7 @@
+#!/usr/bin/env python3
 # SPDX-FileCopyrightText: 2024-2026 Sebastien Rousseau
 # SPDX-License-Identifier: Apache-2.0 OR MIT
-"""Post-build optimization, metadata synthesis, and deterministic docs/ sync."""
+"""Post-build fixes and metadata synthesis for the site built into public/."""
 
 from __future__ import annotations
 
@@ -8,12 +9,16 @@ import datetime
 import glob
 import json
 import os
-from pathlib import Path
 import re
 import shutil
+from pathlib import Path
 
 BASE_URL = "https://frontmatter-gen.com"
-EXCLUDED_PREFIXES = ("404", "offline")
+EXCLUDED_PREFIXES = ("404", "offline", "thanks")
+# Pages that must not be indexed: the 404 page, the offline fallback and
+# the contact form's thank-you page.
+NOINDEX_PAGES = ("404", "offline", "thanks")
+ROBOTS_META_RE = re.compile(r'<meta name="robots" content="index[^"]*">')
 CORE_DOCS = {
     "getting-started",
     "formats",
@@ -33,7 +38,6 @@ LEGAL_DOCS = {
     "thanks",
     "made-with-ssg",
 }
-KEEP_DOCS = {"adr", "ARCHITECTURE.md", "packaging.md", "releases", ".git"}
 
 UNWRAP_TAGS = ("<div", "<section", "<details", "<table")
 AMP_RE = re.compile(r"&(?!(?:[a-zA-Z][a-zA-Z0-9]+|#\d+|#[xX][0-9a-fA-F]+);)")
@@ -73,9 +77,7 @@ def resolve_build_date() -> str:
     epoch = os.environ.get("SOURCE_DATE_EPOCH", "").strip()
     if epoch.isdigit():
         return (
-            datetime.datetime.fromtimestamp(
-                int(epoch), tz=datetime.timezone.utc
-            )
+            datetime.datetime.fromtimestamp(int(epoch), tz=datetime.UTC)
             .date()
             .isoformat()
         )
@@ -102,9 +104,7 @@ def classify_url(base_url: str, rel_path: str) -> tuple[str, str, str] | None:
     return (f"{base_url}/{norm_path}", "0.7", "weekly")
 
 
-def collect_sitemap_urls(
-    output_dir: str, base_url: str
-) -> list[tuple[str, str, str]]:
+def collect_sitemap_urls(output_dir: str, base_url: str) -> list[tuple[str, str, str]]:
     """Collect sorted, deduplicated canonical URLs from compiled HTML files."""
     urls: list[tuple[str, str, str]] = []
     seen: set[str] = set()
@@ -141,9 +141,7 @@ def write_sitemap(output_dir: str, base_url: str) -> int:
             ]
         )
     lines.append("</urlset>\n")
-    with open(
-        os.path.join(output_dir, "sitemap.xml"), "w", encoding="utf-8"
-    ) as handle:
+    with open(os.path.join(output_dir, "sitemap.xml"), "w", encoding="utf-8") as handle:
         handle.write("\n".join(lines))
 
     # Remove unwanted news-sitemap.xml generated for non-news pages
@@ -160,7 +158,7 @@ def build_llms_txt(base_url: str) -> str:
 ## Supported Frontmatter Formats
 - YAML 1.2: Standard `---` fence extraction and full YAML 1.2 parsing via `noyalib` (including explicit tags via `Value::Tagged`)
 - TOML 1.1: Standard `+++` fence extraction and TOML 1.1 parsing via `toml`
-- JSON: Leading `{ ... }` object or fenced JSON block extraction and parsing via `serde_json`
+- JSON: Leading `{{ ... }}` object or fenced JSON block extraction and parsing via `serde_json`
 - Automatic Detection: `detect_format` and `extract` inspect fence delimiters or leading tokens automatically
 
 ## Core Capabilities & Assurance
@@ -214,27 +212,18 @@ def build_llms_full(posts_dir: str, base_url: str) -> str:
 
 
 def write_static_meta(output_dir: str, base_url: str) -> None:
-    """Write RFC 9116 security.txt, CNAME, robots.txt, llms.txt, and favicon."""
-    with open(
-        os.path.join(".well-known", "security.txt"), encoding="utf-8"
-    ) as handle:
+    """Write RFC 9116 security.txt, robots.txt, llms.txt and humans.txt."""
+    with open(os.path.join(".well-known", "security.txt"), encoding="utf-8") as handle:
         security_txt = handle.read()
     os.makedirs(os.path.join(output_dir, ".well-known"), exist_ok=True)
     for rel in (os.path.join(".well-known", "security.txt"), "security.txt"):
-        with open(
-            os.path.join(output_dir, rel), "w", encoding="utf-8"
-        ) as handle:
+        with open(os.path.join(output_dir, rel), "w", encoding="utf-8") as handle:
             handle.write(security_txt)
-
-    with open(os.path.join(output_dir, "CNAME"), "w", encoding="utf-8") as handle:
-        handle.write("frontmatter-gen.com\n")
 
     if os.path.exists("robots.txt"):
         shutil.copy2("robots.txt", os.path.join(output_dir, "robots.txt"))
 
-    with open(
-        os.path.join(output_dir, "llms.txt"), "w", encoding="utf-8"
-    ) as handle:
+    with open(os.path.join(output_dir, "llms.txt"), "w", encoding="utf-8") as handle:
         handle.write(build_llms_txt(base_url))
 
     if os.path.isdir("_posts"):
@@ -242,9 +231,6 @@ def write_static_meta(output_dir: str, base_url: str) -> None:
             os.path.join(output_dir, "llms-full.txt"), "w", encoding="utf-8"
         ) as handle:
             handle.write(build_llms_full("_posts", base_url))
-
-    if os.path.exists("favicon.ico"):
-        shutil.copy2("favicon.ico", os.path.join(output_dir, "favicon.ico"))
 
     if os.path.exists("sw.js"):
         shutil.copy2("sw.js", os.path.join(output_dir, "sw.js"))
@@ -259,9 +245,7 @@ def write_static_meta(output_dir: str, base_url: str) -> None:
         "Standards: HTML5, CSS4, WCAG 2.2 AAA, YAML 1.2, TOML 1.1, JSON\n"
         "Generator: Static Site Generator (ssg) + Skeletonic CSS (Kairo)\n"
     )
-    with open(
-        os.path.join(output_dir, "humans.txt"), "w", encoding="utf-8"
-    ) as handle:
+    with open(os.path.join(output_dir, "humans.txt"), "w", encoding="utf-8") as handle:
         handle.write(humans_txt)
 
 
@@ -315,7 +299,7 @@ def clean_html_content(content: str, base_url: str) -> str:
 def process_html_files(output_dir: str, base_url: str) -> None:
     """Apply HTML cleanup across all compiled HTML files in output_dir."""
     for html_file in glob.glob(f"{output_dir}/**/*.html", recursive=True):
-        with open(html_file, "r", encoding="utf-8") as handle:
+        with open(html_file, encoding="utf-8") as handle:
             content = handle.read()
         cleaned = clean_html_content(content, base_url)
         with open(html_file, "w", encoding="utf-8") as handle:
@@ -324,10 +308,8 @@ def process_html_files(output_dir: str, base_url: str) -> None:
 
 def update_manifests(output_dir: str) -> None:
     """Ensure manifest.json sets canonical theme_color and background_color."""
-    for manifest_file in glob.glob(
-        f"{output_dir}/**/manifest.json", recursive=True
-    ):
-        with open(manifest_file, "r", encoding="utf-8") as handle:
+    for manifest_file in glob.glob(f"{output_dir}/**/manifest.json", recursive=True):
+        with open(manifest_file, encoding="utf-8") as handle:
             m_data = json.load(handle)
         m_data["theme_color"] = "#8f250c"
         if not m_data.get("background_color"):
@@ -336,36 +318,34 @@ def update_manifests(output_dir: str) -> None:
             json.dump(m_data, handle, indent=2)
 
 
-def sync_to_docs(output_dir: str, docs_dir: str) -> None:
-    """Synchronize compiled output_dir into docs_dir while preserving KEEP_DOCS."""
-    os.makedirs(docs_dir, exist_ok=True)
-    output_items = set(os.listdir(output_dir))
-    for item in os.listdir(docs_dir):
-        if item not in output_items and item not in KEEP_DOCS:
-            target = os.path.join(docs_dir, item)
-            if os.path.isdir(target):
-                shutil.rmtree(target)
-            else:
-                os.remove(target)
-
-    for item in output_items:
-        src = os.path.join(output_dir, item)
-        dst = os.path.join(docs_dir, item)
-        if os.path.isdir(src):
-            if os.path.exists(dst):
-                shutil.rmtree(dst)
-            shutil.copytree(src, dst)
-        else:
-            shutil.copy2(src, dst)
+def mark_noindex(output_dir: str) -> None:
+    """Set noindex on the pages that search engines must not list."""
+    for name in NOINDEX_PAGES:
+        page = Path(output_dir) / name / "index.html"
+        if not page.is_file():
+            continue
+        text = ROBOTS_META_RE.sub(
+            '<meta name="robots" content="noindex, follow">',
+            page.read_text(encoding="utf-8"),
+        )
+        page.write_text(text, encoding="utf-8")
 
 
-def post_build(output_dir: str = "public", docs_dir: str = "docs") -> None:
-    """Run all post-build optimizations on output_dir and sync once to docs_dir."""
+def publish_not_found(output_dir: str) -> None:
+    """Copy the built 404 page to the root 404.html the host serves."""
+    page = Path(output_dir) / "404" / "index.html"
+    if page.is_file():
+        shutil.copy2(page, Path(output_dir) / "404.html")
+
+
+def post_build(output_dir: str = "public") -> None:
+    """Run every post-build fix on output_dir; running it twice is a no-op."""
     url_count = write_sitemap(output_dir, BASE_URL)
     write_static_meta(output_dir, BASE_URL)
     process_html_files(output_dir, BASE_URL)
     update_manifests(output_dir)
-    sync_to_docs(output_dir, docs_dir)
+    mark_noindex(output_dir)
+    publish_not_found(output_dir)
     print(f"Post-build optimization complete ({url_count} URLs).")
 
 
