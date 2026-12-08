@@ -1,8 +1,8 @@
 ---
 name: "Frontmatter Gen"
 short_name: "frontmatter-gen"
-title: "Security & Verification: Miri Tree Borrows, Fuzzing & Budgets"
-description: "Security architecture of frontmatter-gen v0.0.15: #![forbid(unsafe_code)], Miri Tree Borrows verification, 4 cargo-fuzz targets, ParseOptions budgets, and cargo-vet."
+title: "Security: Miri Tree Borrows, Fuzzing and Parse Budgets"
+description: "Security architecture of frontmatter-gen v0.0.15: forbid(unsafe_code), Miri Tree Borrows verification, 4 cargo-fuzz targets, ParseOptions budgets, cargo-vet."
 keywords: "rust memory safety, miri tree borrows, cargo fuzz, ParseOptions DoS limits, cargo vet, forbid unsafe code, frontmatter security"
 author: "Sebastien Rousseau"
 date: "2026-10-31"

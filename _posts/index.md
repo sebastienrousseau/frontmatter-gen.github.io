@@ -2,7 +2,7 @@
 name: "Frontmatter Gen"
 short_name: "frontmatter-gen"
 title: "Frontmatter Gen: Zero-Copy YAML 1.2, TOML & JSON in Rust"
-description: "Zero-copy frontmatter extraction and multi-format parsing library and CLI for YAML 1.2, TOML 1.1, and JSON in Rust with HTML meta tag synthesis and zero unsafe code."
+description: "Zero-copy frontmatter extraction and parsing library and CLI for YAML 1.2, TOML 1.1 and JSON in Rust, with HTML meta tag synthesis and zero unsafe code."
 keywords: "rust frontmatter parser, yaml 1.2 frontmatter, toml frontmatter, json frontmatter, static site generator rust, meta tag generator, noyalib, zero copy rust"
 author: "Sebastien Rousseau"
 date: "2026-10-31"

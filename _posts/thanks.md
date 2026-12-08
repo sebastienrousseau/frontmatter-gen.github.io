@@ -2,7 +2,7 @@
 name: "Frontmatter Gen"
 short_name: "frontmatter-gen"
 title: "Thank You for Your Inquiry | Frontmatter Gen"
-description: "Confirmation page for inquiries sent to the Frontmatter Gen maintainers."
+description: "Confirmation page for inquiries sent to the Frontmatter Gen maintainers: your message has been received and a maintainer will reply shortly."
 keywords: "frontmatter-gen contact confirmation, thank you"
 author: "Sebastien Rousseau"
 date: "2026-10-31"
