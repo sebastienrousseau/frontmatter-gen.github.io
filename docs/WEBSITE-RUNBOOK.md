@@ -14,6 +14,9 @@ Retired paths: none.
 
 ## 1. Hosting and deploy
 
+- [x] Workers named by product and type
+  (2026-12-29: `frontmatter-gen` is now `frontmatter-gen-site` and `frontmatter-gen-preview` is now
+  `frontmatter-gen-site-preview`; earlier entries use the old names.)
 - [x] wrangler config: preview and env.production, route frontmatter-gen.com/*
   (`wrangler.jsonc`: `frontmatter-gen-preview` on workers.dev,
   `env.production` `frontmatter-gen` with zone_name frontmatter-gen.com).

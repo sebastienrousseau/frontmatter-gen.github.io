@@ -6,6 +6,12 @@ All notable changes to this website are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The Cloudflare Workers say what they are: `frontmatter-gen` is now `frontmatter-gen-site` and
+  `frontmatter-gen-preview` is now `frontmatter-gen-site-preview`. The route and the site are
+  unchanged.
+
 ## [0.0.3] - Unreleased
 
 ### Changed
